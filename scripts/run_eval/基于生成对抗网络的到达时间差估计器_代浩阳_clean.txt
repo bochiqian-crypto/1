@@ -1,0 +1,890 @@
+
+--- PAGE 1 ---
+文章编号：1003-0530（2025）09-1581-10
+第 41 卷 第 9 期
+2025 年 9 月
+信 号 处 理
+Journal of Signal Processing
+Vol. 41 No. 9
+Sep. 2025
+基于生成对抗网络的到达时间差估计器
+代浩阳 呼 德 *
+（ 内蒙古大学计算机学院、人工智能学院，内蒙古呼和浩特  010021）
+摘 要：到达时间差 （Time Difference of Arrival， TDOA） 是重要的声学空间特征， 其广泛应用于多通道声信号处理
+任务中。传统的 TDOA 估计器， 如广义互相关-相位变换 （Generalized Cross-Correlation with Phase Transform ， GCC-
+PHAT） 方法， 在理想声学环境下表现优异， 但在低信噪比、 高混响等复杂场景中性能却显著下降。近来， 随着深度
+学习技术的快速发展， 涌现出一批基于数据驱动的TDOA 估计器， 其估计精度较高， 但对强噪声与高混响的鲁棒性
+仍有限。为此， 本文提出了一种基于生成对抗网络 （Generative Adversarial Network ， GAN） 的TDOA 估计器， 通过
+对抗训练机制增强模型在低信噪比和高混响环境下的鲁棒性。本文的创新性主要体现在： 首次基于 GAN 框架实
+现 TDOA 估计， 通过生成器与判别器的对抗训练机制， 显著提升了模型的泛化性能； 生成器先采用门控循环单元
+（Gated Recurrent Unit ， GRU） 对原始音频进行扩维处理， 并基于GCC-PHAT 变换提取互相关特征， 以增强模型对时
+延信息的敏感性； 判别器则基于卷积神经网络 （Convolutional Neural Network ， CNN） 构建， 通过多层卷积结构提取
+输入信号的高维特征， 结合输入的 TDOA 真值或预测值， 输出置信度评分； 生成器同时优化交叉熵损失和对抗损
+失 ， 判 别 器 则 同 时 提 升 对 真 实TDOA 及 生 成 器 预 测TDOA 的 鉴 别 能 力 。 上 述 设 计 参 考 了Wasserstein GAN
+（WGAN） 的思想， 将判别器输出的置信度评分作为生成器损失函数的一部分， 这不仅可以提升模型训练的稳定性，
+还能克服模式崩溃等问题， 也能提升传统单一损失函数、 单一训练模式的性能上限。为验证所提方法的有效性， 我
+们在公开数据集上进行了对比实验， 对比方法包括经典的GCC-PHAT方法以及最新的深度学习 TDOA 估计器。实
+验结果表明， 所提方法在低信噪比、 高混响环境中表现优异， 其TDOA 估计精度显著优于对比方法。
+关键词：到达时间差；声源定位；生成对抗网络
+中图分类号：TN912.3   文献标识码：A   DOI：10.12466/xhcl.2025.09.011
+引用格式： 代浩阳 , 呼德 . 基于生成对抗网络的到达时间差估计器 [J]. 信号处理 , 2025, 41(9): 1581-1590. DOI: 
+10.12466/xhcl.2025.09.011.
+Reference format : DAI Haoyang, HU De. Time difference of arrival estimator based on generative adversarial networks
+[J]. Journal of Signal Processing,  2025, 41(9): 1581-1590.  DOI: 10.12466/xhcl.2025.09.011.
+Time Difference of Arrival Estimator Based on Generative 
+Adversarial Networks
+DAI Haoyang HU De *
+（School of Computer Science ， School of Artificial Intelligence ， Inner Mongolia University ，Hohhot， 
+Inner Mongolia 010021 ， China）
+Abstract: The time difference of arrival （TDOA） is a crucial acoustic spatial characteristic that is widely employed in 
+multichannel audio signal processing applications. Traditional TDOA estimators ， such as the generalized cross-
+correlation with phase transform （GCC-PHAT） method ， exhibit superior performance under ideal acoustic conditions. 
+收稿日期：2025-05-29；修回日期：2025-07-24
+*通信作者：呼德　 cshood@imu.edu.cn 　　*Corresponding Author ：HU De， cshood@imu.edu.cn
+基金项目：国家自然科学基金 （62201297，62361045）
+Foundation Items ：The National Natural Science Foundation of China （62201297，62361045）
+--- PAGE 2 ---
+信 号 处 理 第 41 卷
+However， their accuracy deteriorates significantly under low signal-to-noise ratio （SNR） and strong reverberation condi ‐
+tions. Recent advances in deep learning have spurred the development of data-driven TDOA estimators with high estima ‐
+tion accuracy but limited robustness under severe noise and high reverberation conditions. To address these limitations ， 
+this paper proposes a generative adversarial network （GAN）-based TDOA estimator that enhances the robustness of 
+models in low-SNR and highly reverberant environments through adversarial training mechanisms. This study is the first 
+to propose a GAN-based TDOA estimation framework that significantly improves model generalization via adversarial 
+training between the generator and the discriminator. The generator employs gated recurrent units （GRUs） for dimen ‐
+sional expansion of raw audio signals and extracts GCC-PHAT-based cross-correlation features to enhance the model ’s 
+sensitivity to time-delay information. The convolutional neural network-based discriminator utilizes multilayer convolu ‐
+tional structures to extract high-dimensional features ， which are then fused with either the ground-truth or predicted 
+TDOA values to obtain confidence scores. The generator is optimized using a joint loss function that combines cross-
+entropy and adversarial losses ， while the discriminator shows enhanced discrimination capability for both real and gener ‐
+ated TDOA estimates. This design incorporates principles from Wasserstein GANs （WGANs） by integrating the dis ‐
+criminator’s output confidence scores into the generator ’s loss function. This approach not only substantially stabilizes 
+model training but also effectively resolves mode collapse issues ， and thus ， the corresponding performance surpasses 
+the performance boundaries of conventional single-loss-function training schemes. To validate the effectiveness of the 
+proposed method ， we conducted comparative experiments on public datasets and thus compared the performance of the 
+proposed framework with those of the classical GCC-PHAT method and state-of-the-art deep learning-based TDOA esti ‐
+mators. The experimental results demonstrate that our method achieves superior performance in acoustic environments 
+characterized by low SNRs and strong reverberation. Thus ， it statistically outperforms all baseline methods in terms of 
+TDOA estimation accuracy.
+Key words: time difference of arrival ；sound source localization ；generative adversarial networks
+1　引言
+到 达 时 间 差（ Time Difference of Arrival ， 
+TDOA） 是声源定位时的重要空间特征［1-3］， 在音/视
+频会议系统［4-6］、 机器人听觉［7-8］和助听设备［9-10］等声
+信号处理应用中具有重要意义。
+近二十年来， 基于广义互相关-相位变换 （Gene-
+ralized Cross-Correlation with Phase Transform ， 
+GCC-PHAT） 的TDOA 估计方法［11］ 因其在噪声和混
+响环境中具备良好的鲁棒性而被广泛使用。该方
+法先对声信号进行 GCC-PHAT 变换， 再通过检测
+GCC-PHAT 函数峰值位置来估计麦克风之间关于
+声源的 TDOA。然而， 在强噪声或高混响条件下，
+其性能受限， 严重时还会出现异常 TDOA 估计值。
+这主要归咎于相位加权变换可能放大噪声成分， 使
+得互相关函数的峰值位置发生偏移。同时， 该方法
+对混响引起的多径干扰缺乏有效抑制， 严重时可能
+出现错误的时延估计。
+随着深度学习技术的快速发展， 其在声源定位
+与 TDOA 估 计 等 任 务 中 也 展 现 出 较 大 潜 力
+［12-14］。
+早期， 一些方法直接将音频信号作为深度学习模型
+输入， 并以回归或分类的方式预测 TDOA
+［15-17］， 前
+者以 TDOA 真值作为模型标签， 后者则将TDOA 真
+值量化为采样间隔的整数倍后生成相应的时移冲
+激序列作为模型标签。然而， 上述方式使模型难以
+有效提取时延相关特征， 导致 TDOA 估计精度受
+限 。 为 解 决 这 一 问 题 ， 研 究 者 们 将 传 统 的GCC-
+PHAT方法与深度学习模型进行有效结合， 以强化
+模型对时延信息的敏感性 ［18-21］。例如， 文献 ［18］
+中，PERTILÄ 与 PARVIAINEN 先将音频信号进行
+子带划分， 并在每个子带中计算 GCC-PHAT 函数；
+而后， 基于长短期记忆 （Long Short-Term Memory ， 
+LSTM） 网络为GCC-PHAT 函数设计时频掩码， 以
+抑制噪声与混响； 最后， 将掩码后的GCC-PHAT 函
+数作为另一个 LSMT 网络输入， 以回归的方式预测
+TDOA。类似地，COMANDUCCI 等人［19］将频率滑
+动 广 义 互 相 关（ Frequency-Sliding Generalized 
+Cross-Correlation ， FS-GCC） 作为输入特征， 基于U
+型全卷积去噪自编码器 ［22］实现 TDOA 估计。后来，
+SALVATI等人［20］对 PHAT 加权函数进行参数化处
+理， 生成多组GCC-PHAT 序列作为卷积神经网络
+（Convolutional Neural Network ， CNN）［23］的 输 入 ，
+以回归方式实现 TDOA 估计。由于 GCC-PHAT 变
+换或其变体对时延信息较为敏感， 文献 ［18-20］ 均
+取得良好的 TDOA 估计性能。不过， 当输入音频序
+列较短时，GCC-PHAT 相关特征质量显著下降， 从
+1582
+--- PAGE 3 ---
+第 9 期 代浩阳 等： 基于生成对抗网络的到达时间差估计器
+而引起相应 TDOA 估计器性能下降。针对该问题，
+文献 ［21］ 采用一种平移等变神经网络对音频信号
+进行扩维处理， 将生成的高维特征进行GCC-PHAT
+变 换 后 作 为 CNN 的 输 入 ， 以 分 类 的 方 式 进 行
+TDOA 估计。尽管文献 ［21］ 能从较短的音频序列
+中估计出较为准确的 TDOA， 但其抗混响、 抗噪声
+能力却仍不足。这可能归咎于单一的损失函数或
+模型训练方式。例如， 回归任务中仅使用最小均方
+差 （Mean Squared Error ， MSE） 作为损失函数［18-20］，
+分类任务中则只使用交叉熵 （ Cross-Entropy ， CE）
+损失函数［21］。
+生 成 对 抗 网 络（Generative Adversarial Net ‐
+work，GAN）［24］是一种基于博弈论思想的深度生成
+模型， 其核心思想是通过生成器与判别器之间的对
+抗机制， 驱动生成器不断提升生成数据的真实性，
+进 而 有 效 缩 小 生 成 数 据 与 真 实 数 据 分 布 之 间 的 
+Jensen-Shannon 散 度 。 目 前 ，GAN 网 络 在 图 像 生
+成
+［25］、 自然语言处理［26］、 医学与生物科学［27］等领域
+均展现出优异的性能。近期，JIANG 等人提出了一
+种基于 GAN 网络的无监督方法用于声学场景中的
+事件分类定位任务， 通过自编码器与判别器的结
+合， 解决了传统重建模型因去噪倾向导致的异常漏
+检问题
+［28］。据此， 将TDOA 估计器建模为一个对抗
+学习过程， 有望克服传统单一损失函数、 单一训练
+模式的性能上限。
+本文提出了一种基于 GAN 网络的 TDOA 估计
+框架， 将TDOA 估计器建模为生成器， 并与构建的
+判别器进行对抗训练， 显著提升了 TDOA 估计精
+度。首先， 生成器采用门控循环单元 （Gated Recur ‐
+rent Unit ， GRU）
+［29］对音频信号进行扩维处理， 其
+次， 对扩维后的特征进行GCC-PHAT 变换， 最后， 输
+入到一个 CNN 网络中， 以分类的方式预测TDOA。
+判别器采用多层级 CNN 结构， 先提取输入信号的深
+层 次 特 征 ， 将 提 取 到 的 深 层 次 特 征 以 及 输 入 的
+TDOA 值 （真 实TDOA 或 者 生 成 器 预 测 的TDOA
+值 ） 进行融合， 并输出最终的置信度评分。此外， 本
+文 设 计 的 对 抗 损 失 函 数 参 考 了Wasserstein GAN
+（WGAN）
+［30］的思想， 直接将判别器输出的置信度评
+分作为损失函数的组成部分， 这种设计显著提升了
+模型在训练过程中的稳定性， 解决了模式崩溃等问
+题， 同时也保证了TDOA 的预测准确率。实验结果
+表明， 这种设计显著优于传统单一损失函数、 单一
+训练模式的预测性能。
+2　信号模型和相关工作
+2.1　信号模型
+考虑一对位于三维空间中的麦克风， 它们的位
+置分别为 r1 ,r2 ∈ R3， 声源发射信号s[n]， 其中n 表示
+离散时间索引。此时， 麦克风接收信号可以建模为
+xm[ n] = hm[ n]*s [ n] + wm[ n] , m = 1,2 （1）
+其中，“*”表示卷积运算，hm[ n] 表示声源到第 m 个
+麦克风的房间冲激响应， wm[ n] 表示第 m 个麦克风
+上的加性噪声。假设接收信号 xm[ n]长度为 N， 则对
+其 进 行 离 散 傅 里 叶 变 换 （Discrete Fourier Trans ‐
+form， DFT） ， 得到频域表示
+Xm[ k ] = Hm[ k ] S [ k ] + Wm[ k ] , m = 1,2 （2）
+其 中 ，k = 0,…,N - 1 为 频 率 索 引 ，Xm[ k ]、Hm[ k ]、
+S [ k ] 以 及 Wm[ k ] 分 别 为 xm[ n]、hm[ n]、s [ n] 以 及
+wm[ n]的离散傅里叶变换。
+2.2　广义互相关-相位变换（GCC-PHAT）方法
+在 GCC-PHAT［11］方法中， 先根据接收信号计算
+GCC-PHAT函数， 其定义如下：
+R ( τ ) = 1
+N ∑
+k = 0
+N - 1
+ ϕ[ k ] X1[ k ] X *
+2 [ k ]e
+i2πkτ
+N （3）
+其 中 ，i 表 示 虚 数 单 位 ，τ 表 示 时 间 延 迟 ，PHAT
+（Phase Transform） 加权函数ϕ[ k ] 的规范表达式为
+ϕ[ k ] = 1/ |X1[ k ] X *
+2 [ k ] |，(·)* 表示共轭运算，| · |表示
+取模运算。值得注意的是， τ 的取值应为采样间隔
+的整数倍。根据声源与麦克风的几何关系， 最大时
+间延迟 τmax 通常取值为
+τmax = |
+■
+|| || |
+■
+|| ||‖ ‖r1 - r2 Fs
+c （4）
+其中，‖ ‖· 表示ℓ2 范数，■ ■· 表示向下取整操作， c 为声
+速，Fs 为采样频率。基于公式 （4） ， 可以确定时延搜
+索范围为 τ ∈［-τmax ,τmax］ ， 故TDOA 估计可通过在该
+范围内寻找 GCC-PHAT函数峰值来实现， 即
+τ = arg max
+τ
+ R[ τ ] （5）
+在理想的声学条件下，GCC-PHAT 方法总是在
+离真实 TDOA 最近的 τ 处产生最大峰值， 从而实现
+高精度 TDOA 估计。然而， 在高混响或低信噪比环
+境 下 ，GCC-PHAT 函 数 可 能 会 产 生 多 个 虚 假 峰
+值［31］， 导致最大峰值对应的TDOA 估计值可能与真
+实值相差甚远。
+3　本文方法
+本文模型的总体框架如图 1 所示， 在生成器模
+1583
+--- PAGE 4 ---
+信 号 处 理 第 41 卷
+块中， 麦克风接收到的信号先经过GRU 进行扩维，
+提取丰富的高维特征， 再进行GCC-PHAT 变换后输
+入至 CNN 网络， 最终输出时延的概率分布； 对于判
+别器， 除了输入麦克风接收到的信号之外， 还额外
+地输入生成器预测的 TDOA 估计值或 TDOA 真实
+值， 然后经过多层级CNN 网络， 实现特征提取， 最终
+得到对输入 TDOA 值的置信度评分； 在对抗训练过
+程中， 生成器试图减小TDOA 预测误差以欺骗判别
+器， 同时， 判别器则不断优化其鉴别能力， 直到无法
+区分预测 TDOA 与真实 TDOA。在损失函数设计
+上， 本文借鉴了WGAN 的思想： 生成器最小化交叉
+熵损失的同时， 最大化判别器对预测TDOA 的置信
+度评分； 判别器则试图最大化真实TDOA 的置信度
+评分并最小化预测 TDOA 的置信度评分。这种设
+计显著提升了模型在训练过程中的稳定性， 解决了
+模式崩溃等问题［30］， 同时也保证了TDOA 的预测准
+确率。
+为简洁表示， 我们在下面的内容中省略时间索
+引 n 和频率索引 k。
+3.1　生成器设计
+在生成器中， 我们先采用门控循环单元 （GRU） 
+网络对输入信号 x1 和 x2 进行扩维处理。 GRU 网络
+通过门控机制 （更新门和重置门） 能够有效捕捉语
+音信号的时序依赖性， 这适用于噪声、 混响条件下
+的语音信号动态建模 ［32-34］。GRU 网络将 xm ∈ RN × 1
+映射为高维时序特征 ym ∈ RN × L， 其中L 表示扩维后
+的特征通道数， 也是GRU 隐藏状态维度。以第一通
+道为例， 输出特征y1 的计算公式如下：
+z[n]= σ (wz x1 [n]+ Uz h[n - 1]+ bz ) （6）
+r[n]= σ (wr x1 [n]+ Ur h[n - 1]+ br ) （7）
+h [ n] = tanh (wh x1[ n] + Uh ( r [ n] ⊙h[ n - 1] ) + bh )  (8)
+h[ n] = (1 - z [ n] ) ⊙h[ n - 1] + z [ n] ⊙h [ n] （9）
+y1 =[h[1],h[2],…,h[N]]⊤ ∈ RN × L （10）
+其中，z ∈ RL × 1 ,r ∈ RL × 1 分别是更新门参数、 重置门
+参数，h ∈ RL × 1 ,h ∈ RL × 1 则表示 GRU 中间层候选状态
+和 最 终 隐 藏 状 态 ，⊙ 表 示 Hadamard 积 ，wz ,wr , 
+wh ∈ RL × 1 分别为输入权重矩阵， Uz ,Ur ,Uh ∈ RL × L 表
+图 1　所提方法模型结构， 其中 “⊕” 表示拼接操作， “Mag_Phs” 表示提取幅度和相位的过程， “FC” 代表全连接层
+Fig. 1　Architecture of the proposed approach ， “⊕” represents the concatenate operation ， “Mag_Phs” represents the process of 
+computing the magnitude and phase ， “FC” denotes the fully connected layer
+1584
+--- PAGE 5 ---
+第 9 期 代浩阳 等： 基于生成对抗网络的到达时间差估计器
+示隐藏状态权重矩阵，bz ,br ,bh ∈ RL 表示偏置，σ(·)为
+Sigmoid 激活函数，tanh 为双曲正切激活函数。
+接下来， 我们对L 个通道特征， 分别应用GCC-
+PHAT变换， 得到时延相关特征矩阵
+R [ τ,l ] = 1
+N ∑
+k = 0
+N - 1
+  Y1[ ]k,l Y *
+2 [ ]k,l
+||Y1[ ]k,l Y *
+2 [ ]k,l
+e
+i2πkτ
+N （11）
+其中，Ym [ k,l ]表示 ym 第 l 列数据离散傅里叶变换后
+的第 k 个元素。基于公式 （3）~（5） ，τ 的取值范围应
+为 ［-τmax ,τmax］ ， 故 R ∈ R( )2τmax + 1 × L
+， 而R [ τ,l ] 表示其第
+[ τ,l ]个元素。
+最后，R 被输入到一个分类器网络中。该分类
+器由四个卷积层组成， 分别为：Conv（11）_BN_ReLU、
+Conv（9）_BN_ReLU、Conv（7）_BN_ReLU、Conv（5）， 其
+中 Conv（q）表 示 卷 积 核 为 q 的 卷 积 层 ，Conv（q）_
+BN_ReLU 则表示卷积核为 q 的卷积层输出经过批
+次归一化 （BatchNorm） 处理和ReLU 激活函数。这
+里 ， 最 后 一 层 卷 积 层 输 出 维 度 为2τmax +1， 其 经
+softmax 函 数 归 一 化 处 理 后 得 到TDOA 在 区 间
+［-τmax , τmax］ 上的概率分布p ( τ|( x1 ,x2 ) ) ∈ R( )2τmax + 1
+。
+3.2　判别器设计
+判别器的引入， 旨在通过对抗训练机制改善生
+成器的 TDOA 预测精度。本文所构建的判别器， 其
+输入为一个三元组， 包括两路原始信号 x1 和 x2， 以
+及生成器的 TDOA 预测值或 TDOA 真实值。下面，
+从判别器特征提取， 置信度评分两个方面对其进行
+详细介绍。
+3.2.1　特征提取
+特征提取模块主要负责从两路原始音频信号
+中提取幅度特征和相位特征。首先， 对两路原始信
+号分别进行离散傅里叶变换， 得到
+X1 和 X2 并进行
+拼接， 其次， 经过图1 中的 Mag_Phs 模块， 计算幅度
+谱和相位谱：
+Mag = (|X1 |⊕|X2 |) （12）
+Phs = (∠X1 ⊕∠X2 ) （13）
+其中 ∠(·)表示取相位操作，Mag, Phs ∈ RN × 2。最后，
+幅度谱经过 Conv（3）_BN_ReLU 与 Conv（3）模块， 得到
+幅度相关特征； 相位谱则通过同样的卷积网络， 得
+到相位相关特征。值得注意的是， 幅度特征与信号
+传输距离相关， 相位特征则与时延紧密相关， 因此，
+在 TDOA 估计时两者均不可忽视。
+3.2.2　置信度评分
+在特征提取后， 将幅度特征、 相位相关特征以
+及输入的 TDOA 值 （真实TDOA 或者生成器预测的
+TDOA 值） 进行拼接， 再经过一个打分模块， 输出置
+信度评分。具体地， 打分模块由四层卷积网络构成，
+每 一 层 分 别 为 ：Conv
+（11） _BN_ReLU、Conv（9） _BN_
+ReLU、Conv（7）_BN_ReLU、Conv（5）， 而后经过一层全
+连 接 模 块 以 及 Sigmoid 激 活 函 数 （即 图1 中 的
+FC_Sigmoid 模块） ， 得到最终的置信度评分Dreal 或
+Destimate。Dreal 表示 TDOA 真实值经判别器得到的置
+信度评分；Destimate 表示生成器的 TDOA 预测值经判
+别器得到的置信度评分。
+3.3　损失函数设计
+为 了 优 化 生 成 器 和 判 别 器 的 性 能 ， 本 文 受
+WGAN
+［30］启发， 将判别器输出的置信度评分作为生
+成器
+损失函数的一部分， 这不仅能提升模型在训练
+过程中的稳定性， 也能解决模式崩溃等问题。
+3.3.1　生成器损失函数
+生成器的损失函数由两部分组成： 对抗损失和
+交叉熵损失， 具体公式如下
+LG = -Destimate + λ · LCE （14）
+其中，Destimate 表示将判别器参数冻结后生成器预测
+的 TDOA 作 为 其 输 入 时 得 到 的 置 信 度 评 分 ，
+λ为权重系数，LCE 表 示 交 叉 熵 损 失 （Cross-Entropy 
+Loss）
+LCE = - ∑
+τ = -τmax
+τmax
+ δ [ τ - τreal ] log p ( τ|( x1 ,x2 ) ) （15）
+其中，δ [·] 为单位脉冲函数，τreal 表示真实 TDOA 量
+化为采样间隔整数倍后与其最接近的采样点索引。
+也就是说，δ [ τ - τreal ]可视为分类任务中的标签。公
+式 （14） 中， 通过最小化-Destimate， 生成器试图使判别
+器对 TDOA 预测值给出更高的置信度评分， 从而使
+判 别 器 无 法 判 断 其 输 入 为TDOA 预 测 值 还 是
+TDOA 真实值， 以形成对抗训练； 通过最小化交叉
+熵损失 LCE， 确保生成器能够更准确地预测TDOA。
+3.3.2　判别器损失函数
+判别器的损失函数旨在使判别器能够区分其
+输入是 TDOA 真实值还是 TDOA 预测值， 从而与生
+成器形成对抗。具体地， 判别器损失函数 LD 被定
+义为
+LD = -Dreal + Destimate （16）
+其中，Dreal 表示将 TDOA 真实值作为判别器的输入
+时得到的置信度评分。通过最小化 -Dreal， 判别器将
+对 TDOA 真实值给出更高的置信度评分； 通过最小
+化 Destimate， 判别器试图对生成器预测的 TDOA 值给
+出更低的置信度评分。这种对抗训练机制有望使
+判别器能够有效区分 TDOA 真实值和 TDOA 预测
+1585
+--- PAGE 6 ---
+信 号 处 理 第 41 卷
+值， 从而为生成器的优化提供可靠的反馈。
+4　实验
+在本节中， 我们将通过一系列仿真实验评估所
+提方法的 TDOA 估计性能。
+4.1　评估指标
+与现有方法［21］类似， 我们采用以下三种评价指
+标来衡量 TDOA 估计性能： 均方根误差 （Root Mean 
+Square Error ， RMSE） 、 平均绝对误差 （Mean Abso‐
+lute Error， MAE） 以及Acc@10cm， 其中Acc@10cm
+定义为 TDOA 的 MAE 转换成距离后小于 10 cm 的
+百分比。
+4.2　仿真实验设置
+为了模拟真实的声传播环境， 我们使用 Pyroo-
+macoustics［35］工具箱， 其基于镜像源方法［36］对室内
+混响环境进行有效建模。音频信号来自 LibriSp‐
+eech 数据集［37］， 该数据集包含英文有声读物中提取
+的录音， 采样频率为Fs =16 kHz。这里， 根据说话人
+对数据进行划分， 其中40 人用于训练，3 人用于验
+证，3 人用于测试。对于每段录音， 我们首先使用语
+音活动检测技术［38］去除其静音部分， 其次从中提取
+一 段 长 度 为2 s 的 语 音 片 段 。 最 后 ， 训 练 集 包 含
+1892 个片段 （约1 小时音频） ， 验证集包含188 个片
+段， 测试集包含216 个片段。在训练过程中， 我们从
+每个语音片段中随机采样 N =2048 个连续样本点作
+为模型输入； 在测试阶段， 我们从每个语音片段中
+提取 15 个非重叠窗口， 窗口长度仍为
+N =2048， 共得
+到 216×15=3240 个 TDOA 估计值。
+训练阶段， 仿真环境尺寸为7 m×5 m×3 m， 两个
+麦 克 风 位 置 分 别 为r1=［3.5， 2.25 ， 1.5］T m 和 r2= 
+［3.5， 2.75， 1.5］T m。该设置下， 最大理论延迟为
+τmax =23 个采样点。对于每个训练样本， 声源位置从
+整个房间内随机采样。此外， 混响时间 T60 和信噪
+比 （Signal-to-Noise Ratio ， SNR） 分别在 ［0.2， 1.0］ s
+和 ［0， 30］ dB 范围内随机采样。与文献 ［18-21］ 相
+同， 本文实验中的噪声数据为高斯白噪声。我们使
+用 Adam 优化器［39］， 批量大小为32， 初始学习率为
+0.001， 并采用余弦衰减调度策略， 训练网络时epoch
+数量为 30， 任务相关权重系数λ 为 9，GRU 扩维后的
+特征通道数 L 为 128。
+4.3　实验结果
+对比方法包括传统的 GCC-PHAT 方法［11］， 以及
+基 于 数 据 驱 动 的PGCC-PHAT 方 法［20］和 NGCC-
+PHAT方法［21］。在对比实验中， 为了有效评估模型
+的泛化能力， 仿真环境尺寸设置为6 m×4 m×2.5 m ，
+麦克风的位置分别设置为 r1=［3， 1.75， 1.25］T m 和
+r2=［3， 2.25， 1.25］T m， 声源位置依然在整个房间内
+随 机 采 样 。SNR 分 别 设 置 为0 dB 、6 dB 、12 dB 、
+18 dB、24 dB、30 dB， 混响时间T60 分别设置为 0.2 s、
+0.4 s、0.6 s、0.8 s、1.0 s。
+图 2 给出了不同信噪比、 不同混响时间条件下
+的 MAE 和 Acc@10cm 结果。可以看出， 随着信噪
+比的降低和混响时间的增加， 所有方法的TDOA 估
+计精度均逐渐下降， 在所有实验条件下， 所提方法
+始终取得了最高的 Acc@10cm 和最小的 MAE， 显著
+优于其他方法。例如， 当SNR 大于等于 18 dB 时， 只
+有所提方法的 Acc@10cm 超过 70%； 当T60=0.2 s 时，
+只有所提方法的 Acc@10cm 可达 90%。这可能归
+功 于GRU 模 块 扩 维 后 特 征 与GCC-PHAT 相 结 合
+后， 模型对时延信息的敏感性得到显著增强。此
+外， 相较于PGCC-PHAT 方法和 NGCC-PHAT 方法
+中的传统单一损失函数、 单一训练模式， 所使用的
+对抗损失函数和对抗训练机制有助于进一步提升
+模型的性能上限。
+PGCC-PHAT 方法中， 将TDOA 估计建模成回
+归任务， 与之不同， 所提方法和NGCC-PHAT 方法将
+TDOA 估计建模成分类任务。为了比较上述两种
+做 法 的 有 效 性 ， 我 们 设 计 了 以 下 实 验 ： 将PGCC-
+PHAT方法的输出维度调整为 2
+τmax +1， 并应用CE 损
+失 函 数 ， 将 其 建 模 成 分 类 任 务 ； 将 所 提 方 法 和
+NGCC-PHAT 方法最后一层的输出维度调整为 1， 并
+使用 MSE 损失函数， 使它们转换为以回归的方式估
+计 TDOA。实验结果是不同混响时间 （0.2 s、0.4 s、
+0.6 s） 和 不 同 信 噪 比 （0 dB 、6 dB 、12 dB 、18 dB 、
+24 dB、30 dB） 条件下的数据平均值。从表1 可以看
+出， 所提方法在使用 CE 损失时， 总能得到最优的
+TDOA 估计结果， 其Acc@10cm 超过了 63%、MAE
+低于 13 cm； 另外， 使用MSE 损失时， 所提方法的性
+能 也 优 于 NGCC-PHAT 方 法 ， 但 却 低 于PGCC-
+PHAT。这一实验验证了所使用的模型结构更适用
+于分类任务。
+为验证所提出方法在不同麦克风间距下的泛
+化能力， 我们评估了所提出方法在不同麦克风间距
+下的 TDOA 估计性能。由于在训练阶段麦克风的
+间距固定为 50 cm， 且类别个数与麦克风的距离相
+关， 该模型只能够适用于麦克风间距小于 50 cm 时
+的时延估计任务 （值得注意的， 通过在训练阶段适
+当调大麦克风间距， 可以有效缓解上述问题） 。据
+1586
+--- PAGE 7 ---
+第 9 期 代浩阳 等： 基于生成对抗网络的到达时间差估计器
+此 ， 本 实 验 中 麦 克 风 的 间 距 分 别 设 置 为10 cm 、
+20 cm、30 cm、40 cm、50 cm。与上一实验类似， 实
+验结果是不同混响时间 （0.2 s、0.4 s、0.6 s） 和不同信
+噪比 （0 dB、6 dB、12 dB、18 dB、24 dB、30 dB） 条件
+下的数据平均值。从表 2 可以发现， 随着麦克风间
+距的减小， 所提出方法的性能也逐渐变好。这是因
+为随着麦克风间距的变小，TDOA 的预测概率更易
+于集中在真值附近， 从而相对容易被正确分类。
+此外， 我们还使用LOCATA数据集［40］中真实录
+音进行时延估计， 以评估模型在真实环境的性能。
+LOCATA数据集的录音环境为一个尺寸为 7.1 m×
+9.8 m×3 m 、 混响时间为0.55 s 的房间。我们选取了
+LOCATA数据集中的任务 1 进行验证， 该任务旨在
+定位一个静止的声源 （ 三个不同位置） ， 麦克风阵列
+保持静止。由于该数据集的采样率为 48 kHz， 为了
+保证分类个数相同， 我们对所使用的信号降采样至
+16 kHz。实验中采用了 DICIT 麦克风阵列， 该阵列
+图 2　不同方法的性能对比
+Fig. 2　Performance comparison of different methods
+表 2　不同麦克风间距下的实验结果
+Tab. 2　Results for different microphone distance
+Microphone 
+distance/cm
+MAE/cm
+Acc@10cm/%
+10
+3.86
+90.14
+20
+5.58
+83.66
+30
+7.67
+75.24
+40
+10.28
+68.81
+50
+12.05
+63.35
+表 1　使用不同损失函数时的平均实验结果
+Tab. 1　Average experimental results when using different loss functions
+方法
+损失函数
+RMSE/cm
+MAE/cm
+Acc@10cm/%
+GCC-PHAT
+-
+13.54
+16.91
+55.28
+PGCC-PHAT
+MSE
+12.87
+14.52
+58.61
+CE
+13.22
+16.80
+55.45
+NGCC-PHAT
+MSE
+14.43
+17.62
+45.83
+CE
+12.32
+13.17
+60.03
+所提方法
+MSE
+14.17
+17.23
+48.72
+CE
+11.78
+12.29
+63.35
+1587
+--- PAGE 8 ---
+信 号 处 理 第 41 卷
+由 15 个 麦 克 风 组 成 ， 最 远 两 个 麦 克 风 间 距 为
+2.24 m， 我们选取间距小于等于 50 cm 的麦克风对
+用于测试， 总计45 个麦克风对。我们截取了数据集
+中音频前 2 s， 并将信号分割为窗口长度为N =2048
+的片段， 总计2025 个 TDOA 估计值。表 3 展示了所
+提出的方法以及三种对比方法的实验结果。不难
+发现， 所提出的方法在该真实数据集上的性能优于
+其他三种对比方法。此实验结果进一步验证了所
+提出方法在实际场景中的有效性。
+4.4　消融实验
+为了深入剖析所提方法在 TDOA 预测中的表
+现， 我们进行了消融实验， 以分析不同模块对模型
+性能的贡献， 其中实验结果是不同混响时间 （0.2 s、
+0.4 s 、0.6 s） 和 不 同 信 噪 比 （0 dB 、6 dB 、12 dB 、
+18 dB、24 dB、30 dB） 条件下的数据平均值。在表 4
+中，GCC 表示仅使用 GCC-PHAT 进行 TDOA 估计；
+GCC+SincNet 则表示将所提生成器中的 GRU 模块
+用 SincNet 
+［21］替换后进行 TDOA 估计；GCC+GRU
+使用所提生成器进行 TDOA 估计；GCC+SincNet+
+判别器与 GCC+GRU+判别器则分别表示 GCC+Sin‐
+cNet 与 GCC+GRU 方法联合所提判别器生成对抗
+训练后进行 TDOA 估计。可以看出，NGCC-PHAT
+方法表现显著优于传统的 GCC 方法， 而后， 将Sinc‐
+Net 模块替换成 GRU 模块后， 模型的整体性能进一
+步提升， 证明了GRU 模块在 TDOA 估计时的有效
+性。在此基础上， 引入判别器进行生成对抗训练
+后，GCC+SincNet+ 判别器与 GCC+GRU+ 判别器的
+性能又得到了显著提升， 足以证明生成对抗方式为
+TDOA 估计任务上带来的效益。
+为 了 测 试 GRU 模 块 中 ， 特 征 通 道 数L 对
+TDOA 估计性能的影响， 我们将 L 分别设置为 1、
+8、32、128、256 后进行 TDOA 估计。从表 5 可以看
+出 ，L=128 时 ，TDOA 估 计 性 能 最 佳 ， 其MAE 为
+12.29 cm 、Acc@10cm 为 63.35%。 L=256 时 ， 可 能
+出现过拟合现象， 导致模型性能有所下降。因此，
+实际中， 最优的L 值还需根据相应的数据集规模
+来确定。此外， 我们还通过改变式 （14） 中的权重
+系数 λ， 测试了TDOA 估计性能。根据表 6 可以看
+出，λ 小于等于 9 时， 模型性能逐渐提升， 但当λ 大
+于 9 时， 模型性能却呈下降趋势。这是因为较大
+的 λ 会过于侧重 CE 损失， 从而降低了对抗训练方
+式带来的效益。
+5　结论
+本文提出了一种基于生成对抗网络 （ GAN） 的
+TDOA 估计框架。生成对抗网络中， 生成器先采
+用 GRU 对原始音频进行特征扩维， 并采用 GCC-
+PHAT函数增强模型对时延信息的敏感性； 判别器
+则基于卷积神经网络构建， 通过多层卷积结构提
+取输入信号特征， 同时结合输入的 TDOA 预测值
+或真实值， 输出置信度评分； 生成器同时优化交叉
+熵 损 失 和 对 抗 损 失 ， 判 别 器 则 同 时 提 升 对 真 实
+TDOA 及生成器预测 TDOA 的鉴别能力。实验结
+果表明， 所提方法的性能显著优于其他单一损失
+函数、 单一训练模式下训练的模型。未来工作中，
+我们将进一步探索所提方法在声传感器网络声源
+定位任务中的表现。
+表 4　消融实验结果
+Tab. 4　Ablation experimental results
+方法
+GCC
+GCC+SincNet
+GCC+GRU
+GCC+SincNet+ 判别器
+GCC+GRU+判别器
+MAE/cm
+16.91
+13.17
+12.79
+12.47
+12.29
+Acc@10cm/%
+55.28
+60.03
+60.94
+61.77
+63.35
+表 3　不同方法在 LOCATA数据集上的性能比较
+Tab. 3　Performance comparison of different methods on 
+LOCATA dataset
+方法
+MAE/cm
+Acc@10cm/%
+GCC-
+PHAT
+11.21
+51.75
+PGCC-
+PHAT
+9.58
+68.72
+NGCC-
+PHAT
+8.74
+73.96
+所提
+方法
+5.54
+81.33
+表 5　不同 L 值的实验结果
+Tab. 5　Results for different L values
+L
+MAE/cm
+Acc@10cm/%
+1
+12.85
+60.77
+8
+12.58
+61.72
+32
+12.49
+62.04
+128
+12.29
+63.35
+256
+12.44
+62.81
+表 6　不同 λ 值的实验结果
+Tab. 6　Results for different λ values
+λ
+MAE/cm
+Acc@10cm/%
+1
+12.83
+60.83
+3
+12.58
+62.00
+5
+12.37
+62.60
+7
+12.33
+62.96
+9
+12.29
+63.35
+10
+12.35
+62.91
+15
+12.42
+62.52
+1588
+--- PAGE 9 ---
+第 9 期 代浩阳 等： 基于生成对抗网络的到达时间差估计器
+参考文献
+［1］ DESAI D， MEHENDALE N. A review on sound source 
+localization systems ［J］. Archives of Computational 
+Methods in Engineering ， 2022， 29（7） ： 4631-4642.
+［2］ HEYDARI Z ， MAHABADI A. Scalable real-time 
+sound source localization method based on TDOA ［J］. 
+Multimedia Tools and Applications ， 2023 ， 82 （15）： 
+23333-23372.
+［3］ DANG Xudong ， MA Wen ， HABETS E A P ， et al. 
+TDOA-based robust sound source localization with 
+sparse regularization in wireless acoustic sensor net ‐
+works［J］. IEEE/ACM Transactions on Audio ， Speech ， 
+and Language Processing ， 2022， 30： 1108-1123.
+［4］ YAN Jiajun ， ZHAO Wenlai ， WU Y I ， et al. Indoor 
+sound source localization under reverberation by extract ‐
+ing the features of sample covariance ［J］. Applied 
+Acoustics， 2023， 210： 109453.
+［5］ CHUNG M A ， CHOU H C ， LIN C W. Sound localiza ‐
+tion based on acoustic source using multiple microphone 
+array in an indoor environment ［J］. Electronics ， 2022 ， 
+11（6） ： 890.
+［6］ WANG Shuopeng ， YANG Peng ， SUN Hao. Sound 
+source localization indoors based on two-level reference 
+points matching［J］. Applied Sciences， 2022， 12（19） ： 9956.
+［7］ KORAYEM M H ， AZARGOSHASB S ， KORAYEM A 
+H， et al. Design and implementation of the voice com ‐
+mand recognition and the sound source localization sys ‐
+tem for human-robot interaction［J］. Robotica， 2021， 39
+（10） ： 1779-1790.
+［8］ WANG Jiadong ， QIAN Xinyuan ， PAN Zihan ， et al. 
+GCC-PHAT with speech-oriented attention for robotic 
+sound source localization ［C］ //2021 IEEE International 
+Conference on Robotics and Automation （ICRA）. Xi ’
+an， China. IEEE， 2021： 5876-5883.
+［9］ KRAUSE D A ， GARCÍA-BARRIOS G ， POLITIS A ， 
+et al. Binaural sound source distance estimation and lo ‐
+calization for a moving listener［J］. IEEE/ACM Transac ‐
+tions on Audio ， Speech ， and Language Processing ， 
+2023， 32： 996-1011.
+［10］ YANG Qiang， ZHENG Yuanqing. DeepEar ： Sound lo ‐
+calization with binaural microphones ［J］. IEEE Transac ‐
+tions on Mobile Computing ， 2024， 23（1） ： 359-375.
+［11］ KNAPP C ， CARTER G. The generalized correlation 
+method for estimation of time delay ［J］. IEEE Transac ‐
+tions on Acoustics ， Speech ， and Signal Processing ， 
+2003， 24（4） ： 320-327.
+［12］ GRUMIAUX P A ， KITIĆ S ， GIRIN L ， et al. A survey 
+of sound source localization with deep learning methods
+［J］. The Journal of the Acoustical Society of America ， 
+2022， 152（1） ： 107.
+［13］ FRANCL A， 
+ MCDERMOTT J H. Deep neural network 
+models of sound localization reveal how perception is 
+adapted to real-world environments ［J］. Nature Human 
+Behaviour， 2022， 6（1） ： 111-133.
+［14］ YANG Bing ， LIU Hong ， LI Xiaofei. SRP-DNN ： 
+Learning direct-path phase difference for multiple mov ‐
+ing sound source localization ［C］//ICASSP 2022 - 2022 
+IEEE International Conference on Acoustics ， Speech 
+and Signal Processing （ICASSP）. Singapore ， Singa ‐
+pore. IEEE， 2022： 721-725.
+［15］ SHAL TAF S. Neural-network-based time-delay estimatio-
+n［J］. EURASIP Journal on Advances in Signal Process ‐
+ing， 2004： 1-8.
+［16］ SHALTAF S J ， MOHAMMAD A A. Neural networks 
+based time-delay estimation using DCT Coefficients ［J］. 
+American Journal of Applied Sciences， 2009， 6（4） ： 703.
+［17］ HOUEGNIGAN L ， SAFARI P， NADEU C ， et al. Neu ‐
+ral networks for high performance time-delay estimation 
+and acoustic source localization ［C］//Computer Science 
+& Information Technology （CS & IT）. Academy & In ‐
+dustry Research Collaboration Center （AIRCC） ， 2017： 
+137-146.
+［18］ PERTILÄ P ， PARVIAINEN M. Time difference of ar ‐
+rival estimation of speech signals using deep neural net ‐
+works with integrated time-frequency masking ［C］//
+ICASSP 2019 - 2019 IEEE International Conference on 
+Acoustics， Speech and Signal Processing （ICASSP）. 
+Brighton， UK， 2019： 436-440.
+［19］ COMANDUCCI L， COBOS M ， ANTONACCI F， et al. 
+Time difference of arrival estimation from frequency-
+sliding generalized cross-correlations using convolu ‐
+tional neural networks ［C］//ICASSP 2020 - 2020 IEEE 
+International Conference on Acoustics， Speech and Signal 
+Processing （ICASSP）. Barcelona， Spain， 2020： 4945-4949.
+［20］ SALVATI D， DRIOLI C ， FORESTI G L. Time delay 
+estimation for speaker localization using CNN-based pa ‐
+rametrized GCC-PHAT features ［C］//Interspeech 2021. 
+ISCA， 2021： 1479-1483.
+［21］ BERG A， O’CONNOR M， ÅSTRÖM K ， et al. Extend ‐
+ing GCC-PHAT using shift equivariant neural networ-
+ks［C］//Interspeech 2022. ISCA ， 2022： 1791-1795.
+［22］ RONNEBERGER O ， FISCHER P ， BROX T. U-Net ： 
+Convolutional networks for biomedical image segmenta ‐
+tion ［C］//Medical Image Computing and Computer-
+Assisted Intervention-MICCAI 2015. Cham ： Springer 
+International Publishing ， 2015： 234-241.
+［23］ LI Zewen ， LIU Fan ， YANG Wenjie， et al. A survey of 
+1589
+--- PAGE 10 ---
+信 号 处 理 第 41 卷
+convolutional neural networks ： Analysis ， applications ， 
+and prospects ［J］. IEEE Transactions on Neural Net ‐
+works and Learning Systems ， 2022 ， 33 （12）： 6999-
+7019.
+［24］ GOODFELLOW I ， POUGET-ABADIE J ， MIRZA M ， 
+et al. Generative adversarial networks ［J］. Communica ‐
+tions of the ACM， 2020， 63（11） ： 139-144.
+［25］ KARRAS T ， LAINE S ， AITTALA M， et al. Analyzing 
+and improving the image quality of StyleGAN ［C］//
+2020 IEEE/CVF Conference on Computer Vision and 
+Pattern Recognition （CVPR）. IEEE， 2020： 8107-8116.
+［26］ LIANG Guoxi ， ON B W ， JEONG D ， et al. A text GAN 
+framework for creative essay recommendation ［J］. 
+Knowledge-Based Systems ， 2021， 232： 107501.
+［27］ ARMANIOUS K， JIANG Chenming， FISCHER M， et al. 
+MedGAN： Medical image translation using GANs ［J］. 
+Computerized Medical Imaging and Graphics ， 2020 ， 
+79： 101684.
+［28］ JIANG Anbai ， ZHANG Weiqiang ， DENG Yufeng ， et 
+al. Unsupervised anomaly detection and localization of 
+machine audio ： A GAN-based approach ［C］//ICASSP 
+2023 - 2023 IEEE International Conference on Acous ‐
+tics， Speech and Signal Processing （ICASSP）. Rhodes 
+Island， Greece. IEEE， 2023： 1-5.
+［29］ DEY R， SALEM F M. Gate-variants of gated recurrent 
+unit （GRU） neural networks［C］//2017 IEEE 60th Inter ‐
+national Midwest Symposium on Circuits and Systems 
+（MWSCAS）. Boston， MA， USA. IEEE， 2017： 1597-1600.
+［30］ ARJOVSKY M ， CHINTALA S ， BOTTOU L. Wasser ‐
+stein generative adversarial networks ［C］//International 
+Conference on Machine Learning. PMLR， 2017： 214-223.
+［31］ PARISI R， CIRILLO A， PANELLA M， et al. Source lo ‐
+calization in reverberant environments by consistent 
+peak selection［C］//2007 IEEE International Conference 
+on Acoustics， Speech and Signal Processing - ICASSP '07. 
+Honolulu， HI， USA. IEEE， 2007： I-37-I-40.
+［32］ SHEWALKAR A ， NYAVANANDI D， LUDWIG S A. 
+Performance evaluation of deep neural networks applied 
+to speech recognition ： RNN， LSTM and GRU［J］. Jour‐
+nal of Artificial Intelligence and Soft Computing Re ‐
+search， 2019， 9（4） ： 235-245.
+［33］ IRIE K ， TÜSKE Z ， ALKHOULI T ， et al. LSTM ， 
+GRU， highway and a bit of attention ： An empirical over‐
+view for language modeling in speech recognition ［C］//
+Interspeech 2016. ISCA ， 2016： 3519-3523.
+［34］ HASANNEZHAD M， OUY ANG Zhiheng， 
+ ZHU Weiping， 
+et al. An integrated CNN-GRU framework for complex ratio 
+mask estimation in speech enhancement ［C］//2020 Asia-
+Pacific Signal and Information Processing Association 
+Annual Summit and Conference （APSIPA ASC）. Auck‐
+land， New Zealand. IEEE ， 2020： 764-768.
+［35］ SCHEIBLER R ， BEZZAM E ， DOKMANIĆ I . Py ‐
+roomacoustics： A Python package for audio room simu ‐
+lation and array processing algorithms ［C］//2018 IEEE 
+International Conference on Acoustics ， Speech and Sig ‐
+nal Processing （ICASSP）. Calgary， AB ， Canada. IEEE ， 
+2018： 351-355.
+［36］ LEHMANN E A ， JOHANSSON A M. Diffuse rever ‐
+beration model for efficient image-source simulation of 
+room impulse responses ［J］. IEEE Transactions on Au ‐
+dio， Speech ， and Language Processing ， 2010， 18（6） ： 
+1429-1439.
+［37］ PANAYOTOV V， CHEN Guoguo ， POVEY D ， et al. 
+Librispeech： An ASR corpus based on public domain 
+audio books ［C］//2015 IEEE International Conference 
+on Acoustics， Speech and Signal Processing （ICASSP）. 
+South Brisbane ， QLD ， Australia. IEEE ， 2015 ： 5206-
+5210.
+［38］ RAMIREZ J ， SEGURA J C ， BENITEZ C ， et al. Effi ‐
+cient voice activity detection algorithms using long-term 
+speech information［J］. Speech Communication ， 2004 ， 
+42（3-4） ： 271-287.
+［39］ ZHANG Zijun. Improved Adam optimizer for deep neu ‐
+ral networks ［C］//2018 IEEE/ACM 26th International 
+Symposium on Quality of Service （IWQoS）. Banff ， 
+AB， Canada. IEEE， 2018： 1-2.
+［40］ EVERS C， LÖLLMANN H W ， MELLMANN H ， et al. 
+The LOCATA challenge ： Acoustic source localization 
+and tracking ［J］. IEEE/ACM Transactions on Audio ， 
+Speech， and Language Processing， 2020， 28： 1620-1643.
+作者简介
+代浩阳 男 ，2001 年 生 ， 河 南 洛 阳
+人。内蒙古大学计算机学院、 人工智能学
+院硕士研究生， 主要研究方向为时延估
+计、 声源定位。
+E-mail：daihaoyang@mail.imu.edu.cn
+呼  德 男，1993 年生， 内蒙古通辽
+人。内蒙古大学计算机学院、 人工智能学
+院研究员， 主要研究方向为声信号处理、
+麦克风网络等。
+E-mail：cshood@imu.edu.cn
+（ 责任编辑：刘建新 ）
+1590
