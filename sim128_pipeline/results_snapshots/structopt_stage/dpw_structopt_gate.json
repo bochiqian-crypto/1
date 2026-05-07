@@ -1,0 +1,8 @@
+{
+  "s_argmax_same": true,
+  "mvdr_argmax_same": true,
+  "s_max_abs_diff": 7.347538133473108e-10,
+  "mvdr_max_abs_diff": 0.0,
+  "threshold": 1e-05,
+  "pass": true
+}

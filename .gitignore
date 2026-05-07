@@ -12,3 +12,12 @@ README.untracked.local.bak
 
 # optional heavy logs
 *.log
+# heavy artifacts (recommended)
+raw_audio/
+stft/
+features/
+*.npy
+*.npz
+*.wav
+*.pt
+*.pth
