@@ -1,0 +1,244 @@
+rt60,method,seed,mae_deg
+0.6,DP-MVDR with beta_coherence,2054,0.0
+0.6,DP-MVDR with beta_coherence,2055,4.0
+0.6,DP-MVDR with beta_coherence,2056,1.0
+0.6,DP-MVDR with beta_coherence,2057,2.0
+0.6,DP-MVDR with beta_coherence,2058,0.0
+0.6,DP-MVDR with beta_coherence,2059,0.0
+0.6,DP-MVDR with beta_coherence,2060,3.0
+0.6,DP-MVDR with beta_coherence,2061,4.0
+0.6,DP-MVDR with beta_coherence,2062,1.0
+0.6,DP-MVDR with beta_mean,2054,0.0
+0.6,DP-MVDR with beta_mean,2055,4.0
+0.6,DP-MVDR with beta_mean,2056,1.0
+0.6,DP-MVDR with beta_mean,2057,2.0
+0.6,DP-MVDR with beta_mean,2058,0.0
+0.6,DP-MVDR with beta_mean,2059,0.0
+0.6,DP-MVDR with beta_mean,2060,3.0
+0.6,DP-MVDR with beta_mean,2061,4.0
+0.6,DP-MVDR with beta_mean,2062,1.0
+0.6,DP-MVDR-first full,2054,0.0
+0.6,DP-MVDR-first full,2055,4.0
+0.6,DP-MVDR-first full,2056,1.0
+0.6,DP-MVDR-first full,2057,2.0
+0.6,DP-MVDR-first full,2058,0.0
+0.6,DP-MVDR-first full,2059,0.0
+0.6,DP-MVDR-first full,2060,3.0
+0.6,DP-MVDR-first full,2061,4.0
+0.6,DP-MVDR-first full,2062,1.0
+0.6,DPW-full current,2054,0.0
+0.6,DPW-full current,2055,4.0
+0.6,DPW-full current,2056,1.0
+0.6,DPW-full current,2057,2.0
+0.6,DPW-full current,2058,0.0
+0.6,DPW-full current,2059,0.0
+0.6,DPW-full current,2060,1.0
+0.6,DPW-full current,2061,4.0
+0.6,DPW-full current,2062,1.0
+0.6,MUSIC top1,2054,0.0
+0.6,MUSIC top1,2055,49.0
+0.6,MUSIC top1,2056,4.0
+0.6,MUSIC top1,2057,1.0
+0.6,MUSIC top1,2058,1.0
+0.6,MUSIC top1,2059,6.0
+0.6,MUSIC top1,2060,8.0
+0.6,MUSIC top1,2061,38.0
+0.6,MUSIC top1,2062,5.0
+0.6,S_DPW beta_mean,2054,10.0
+0.6,S_DPW beta_mean,2055,8.0
+0.6,S_DPW beta_mean,2056,3.0
+0.6,S_DPW beta_mean,2057,8.0
+0.6,S_DPW beta_mean,2058,6.0
+0.6,S_DPW beta_mean,2059,11.0
+0.6,S_DPW beta_mean,2060,1.0
+0.6,S_DPW beta_mean,2061,1.0
+0.6,S_DPW beta_mean,2062,1.0
+0.6,full-segment MVDR without beta,2054,0.0
+0.6,full-segment MVDR without beta,2055,4.0
+0.6,full-segment MVDR without beta,2056,1.0
+0.6,full-segment MVDR without beta,2057,2.0
+0.6,full-segment MVDR without beta,2058,0.0
+0.6,full-segment MVDR without beta,2059,0.0
+0.6,full-segment MVDR without beta,2060,3.0
+0.6,full-segment MVDR without beta,2061,4.0
+0.6,full-segment MVDR without beta,2062,1.0
+0.6,ordinary MVDR,2054,1.0
+0.6,ordinary MVDR,2055,4.0
+0.6,ordinary MVDR,2056,3.0
+0.6,ordinary MVDR,2057,3.0
+0.6,ordinary MVDR,2058,0.0
+0.6,ordinary MVDR,2059,3.0
+0.6,ordinary MVDR,2060,3.0
+0.6,ordinary MVDR,2061,3.0
+0.6,ordinary MVDR,2062,1.0
+0.6,v0_hp,2054,1.0
+0.6,v0_hp,2055,56.0
+0.6,v0_hp,2056,3.0
+0.6,v0_hp,2057,3.0
+0.6,v0_hp,2058,0.0
+0.6,v0_hp,2059,3.0
+0.6,v0_hp,2060,4.0
+0.6,v0_hp,2061,1.0
+0.6,v0_hp,2062,1.0
+0.8,DP-MVDR with beta_coherence,2063,0.0
+0.8,DP-MVDR with beta_coherence,2064,4.0
+0.8,DP-MVDR with beta_coherence,2065,1.0
+0.8,DP-MVDR with beta_coherence,2066,1.0
+0.8,DP-MVDR with beta_coherence,2067,0.0
+0.8,DP-MVDR with beta_coherence,2068,2.0
+0.8,DP-MVDR with beta_coherence,2069,1.0
+0.8,DP-MVDR with beta_coherence,2070,6.0
+0.8,DP-MVDR with beta_coherence,2071,1.0
+0.8,DP-MVDR with beta_mean,2063,0.0
+0.8,DP-MVDR with beta_mean,2064,4.0
+0.8,DP-MVDR with beta_mean,2065,1.0
+0.8,DP-MVDR with beta_mean,2066,1.0
+0.8,DP-MVDR with beta_mean,2067,0.0
+0.8,DP-MVDR with beta_mean,2068,2.0
+0.8,DP-MVDR with beta_mean,2069,1.0
+0.8,DP-MVDR with beta_mean,2070,6.0
+0.8,DP-MVDR with beta_mean,2071,1.0
+0.8,DP-MVDR-first full,2063,0.0
+0.8,DP-MVDR-first full,2064,4.0
+0.8,DP-MVDR-first full,2065,1.0
+0.8,DP-MVDR-first full,2066,1.0
+0.8,DP-MVDR-first full,2067,0.0
+0.8,DP-MVDR-first full,2068,2.0
+0.8,DP-MVDR-first full,2069,1.0
+0.8,DP-MVDR-first full,2070,6.0
+0.8,DP-MVDR-first full,2071,1.0
+0.8,DPW-full current,2063,0.0
+0.8,DPW-full current,2064,4.0
+0.8,DPW-full current,2065,5.0
+0.8,DPW-full current,2066,1.0
+0.8,DPW-full current,2067,0.0
+0.8,DPW-full current,2068,2.0
+0.8,DPW-full current,2069,1.0
+0.8,DPW-full current,2070,6.0
+0.8,DPW-full current,2071,1.0
+0.8,MUSIC top1,2063,12.0
+0.8,MUSIC top1,2064,56.0
+0.8,MUSIC top1,2065,18.0
+0.8,MUSIC top1,2066,1.0
+0.8,MUSIC top1,2067,5.0
+0.8,MUSIC top1,2068,11.0
+0.8,MUSIC top1,2069,13.0
+0.8,MUSIC top1,2070,92.0
+0.8,MUSIC top1,2071,4.0
+0.8,S_DPW beta_mean,2063,10.0
+0.8,S_DPW beta_mean,2064,9.0
+0.8,S_DPW beta_mean,2065,5.0
+0.8,S_DPW beta_mean,2066,9.0
+0.8,S_DPW beta_mean,2067,5.0
+0.8,S_DPW beta_mean,2068,2.0
+0.8,S_DPW beta_mean,2069,8.0
+0.8,S_DPW beta_mean,2070,18.0
+0.8,S_DPW beta_mean,2071,4.0
+0.8,full-segment MVDR without beta,2063,0.0
+0.8,full-segment MVDR without beta,2064,4.0
+0.8,full-segment MVDR without beta,2065,1.0
+0.8,full-segment MVDR without beta,2066,1.0
+0.8,full-segment MVDR without beta,2067,0.0
+0.8,full-segment MVDR without beta,2068,2.0
+0.8,full-segment MVDR without beta,2069,1.0
+0.8,full-segment MVDR without beta,2070,6.0
+0.8,full-segment MVDR without beta,2071,1.0
+0.8,ordinary MVDR,2063,89.0
+0.8,ordinary MVDR,2064,3.0
+0.8,ordinary MVDR,2065,4.0
+0.8,ordinary MVDR,2066,4.0
+0.8,ordinary MVDR,2067,0.0
+0.8,ordinary MVDR,2068,3.0
+0.8,ordinary MVDR,2069,140.0
+0.8,ordinary MVDR,2070,3.0
+0.8,ordinary MVDR,2071,1.0
+0.8,v0_hp,2063,1.0
+0.8,v0_hp,2064,57.0
+0.8,v0_hp,2065,7.0
+0.8,v0_hp,2066,3.0
+0.8,v0_hp,2067,0.0
+0.8,v0_hp,2068,3.0
+0.8,v0_hp,2069,5.0
+0.8,v0_hp,2070,63.0
+0.8,v0_hp,2071,0.0
+1.0,DP-MVDR with beta_coherence,2072,0.0
+1.0,DP-MVDR with beta_coherence,2073,5.0
+1.0,DP-MVDR with beta_coherence,2074,4.0
+1.0,DP-MVDR with beta_coherence,2075,1.0
+1.0,DP-MVDR with beta_coherence,2076,0.0
+1.0,DP-MVDR with beta_coherence,2077,0.0
+1.0,DP-MVDR with beta_coherence,2078,3.0
+1.0,DP-MVDR with beta_coherence,2079,3.0
+1.0,DP-MVDR with beta_coherence,2080,1.0
+1.0,DP-MVDR with beta_mean,2072,1.0
+1.0,DP-MVDR with beta_mean,2073,5.0
+1.0,DP-MVDR with beta_mean,2074,4.0
+1.0,DP-MVDR with beta_mean,2075,1.0
+1.0,DP-MVDR with beta_mean,2076,0.0
+1.0,DP-MVDR with beta_mean,2077,0.0
+1.0,DP-MVDR with beta_mean,2078,3.0
+1.0,DP-MVDR with beta_mean,2079,3.0
+1.0,DP-MVDR with beta_mean,2080,1.0
+1.0,DP-MVDR-first full,2072,1.0
+1.0,DP-MVDR-first full,2073,5.0
+1.0,DP-MVDR-first full,2074,4.0
+1.0,DP-MVDR-first full,2075,1.0
+1.0,DP-MVDR-first full,2076,0.0
+1.0,DP-MVDR-first full,2077,0.0
+1.0,DP-MVDR-first full,2078,3.0
+1.0,DP-MVDR-first full,2079,3.0
+1.0,DP-MVDR-first full,2080,1.0
+1.0,DPW-full current,2072,1.0
+1.0,DPW-full current,2073,21.0
+1.0,DPW-full current,2074,7.0
+1.0,DPW-full current,2075,1.0
+1.0,DPW-full current,2076,0.0
+1.0,DPW-full current,2077,0.0
+1.0,DPW-full current,2078,3.0
+1.0,DPW-full current,2079,3.0
+1.0,DPW-full current,2080,1.0
+1.0,MUSIC top1,2072,18.0
+1.0,MUSIC top1,2073,178.0
+1.0,MUSIC top1,2074,73.0
+1.0,MUSIC top1,2075,4.0
+1.0,MUSIC top1,2076,4.0
+1.0,MUSIC top1,2077,21.0
+1.0,MUSIC top1,2078,6.0
+1.0,MUSIC top1,2079,54.0
+1.0,MUSIC top1,2080,0.0
+1.0,S_DPW beta_mean,2072,14.0
+1.0,S_DPW beta_mean,2073,21.0
+1.0,S_DPW beta_mean,2074,7.0
+1.0,S_DPW beta_mean,2075,11.0
+1.0,S_DPW beta_mean,2076,6.0
+1.0,S_DPW beta_mean,2077,0.0
+1.0,S_DPW beta_mean,2078,16.0
+1.0,S_DPW beta_mean,2079,12.0
+1.0,S_DPW beta_mean,2080,5.0
+1.0,full-segment MVDR without beta,2072,0.0
+1.0,full-segment MVDR without beta,2073,5.0
+1.0,full-segment MVDR without beta,2074,3.0
+1.0,full-segment MVDR without beta,2075,1.0
+1.0,full-segment MVDR without beta,2076,0.0
+1.0,full-segment MVDR without beta,2077,0.0
+1.0,full-segment MVDR without beta,2078,3.0
+1.0,full-segment MVDR without beta,2079,3.0
+1.0,full-segment MVDR without beta,2080,1.0
+1.0,ordinary MVDR,2072,1.0
+1.0,ordinary MVDR,2073,6.0
+1.0,ordinary MVDR,2074,140.0
+1.0,ordinary MVDR,2075,4.0
+1.0,ordinary MVDR,2076,0.0
+1.0,ordinary MVDR,2077,5.0
+1.0,ordinary MVDR,2078,141.0
+1.0,ordinary MVDR,2079,52.0
+1.0,ordinary MVDR,2080,73.0
+1.0,v0_hp,2072,1.0
+1.0,v0_hp,2073,57.0
+1.0,v0_hp,2074,6.0
+1.0,v0_hp,2075,4.0
+1.0,v0_hp,2076,0.0
+1.0,v0_hp,2077,3.0
+1.0,v0_hp,2078,8.0
+1.0,v0_hp,2079,53.0
+1.0,v0_hp,2080,0.0

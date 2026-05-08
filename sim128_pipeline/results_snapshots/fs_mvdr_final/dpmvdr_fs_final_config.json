@@ -1,0 +1,16 @@
+{
+  "method_definitions": {
+    "ordinary_mvdr": "baseline P_MVDR top1 from existing pipeline",
+    "full_segment_mvdr_no_beta": "equal-weight full-segment covariance R_FS",
+    "dp_mvdr_with_beta": "beta-weighted full-segment covariance R_DP",
+    "dp_mvdr_first_full": "default DP-MVDR top1 (conservative, no forced switch)"
+  },
+  "fs": 8000,
+  "az_step": 1.0,
+  "freq_decim": 8,
+  "rt60_values": [
+    0.6,
+    0.8,
+    1.0
+  ]
+}

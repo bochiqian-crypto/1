@@ -1,0 +1,244 @@
+sample_id,rt60,seed,gt_az_deg,method,abs_err_deg
+sample_000028,0.6,2054,-80.0,MUSIC top1,0.0
+sample_000028,0.6,2054,-80.0,ordinary MVDR,1.0
+sample_000028,0.6,2054,-80.0,v0_hp,1.0
+sample_000028,0.6,2054,-80.0,S_DPW beta_mean,10.0
+sample_000028,0.6,2054,-80.0,full-segment MVDR without beta,0.0
+sample_000028,0.6,2054,-80.0,DP-MVDR with beta_mean,0.0
+sample_000028,0.6,2054,-80.0,DP-MVDR with beta_coherence,0.0
+sample_000028,0.6,2054,-80.0,DP-MVDR-first full,0.0
+sample_000028,0.6,2054,-80.0,DPW-full current,0.0
+sample_000029,0.6,2055,-60.0,MUSIC top1,49.0
+sample_000029,0.6,2055,-60.0,ordinary MVDR,4.0
+sample_000029,0.6,2055,-60.0,v0_hp,56.0
+sample_000029,0.6,2055,-60.0,S_DPW beta_mean,8.0
+sample_000029,0.6,2055,-60.0,full-segment MVDR without beta,4.0
+sample_000029,0.6,2055,-60.0,DP-MVDR with beta_mean,4.0
+sample_000029,0.6,2055,-60.0,DP-MVDR with beta_coherence,4.0
+sample_000029,0.6,2055,-60.0,DP-MVDR-first full,4.0
+sample_000029,0.6,2055,-60.0,DPW-full current,4.0
+sample_000030,0.6,2056,-40.0,MUSIC top1,4.0
+sample_000030,0.6,2056,-40.0,ordinary MVDR,3.0
+sample_000030,0.6,2056,-40.0,v0_hp,3.0
+sample_000030,0.6,2056,-40.0,S_DPW beta_mean,3.0
+sample_000030,0.6,2056,-40.0,full-segment MVDR without beta,1.0
+sample_000030,0.6,2056,-40.0,DP-MVDR with beta_mean,1.0
+sample_000030,0.6,2056,-40.0,DP-MVDR with beta_coherence,1.0
+sample_000030,0.6,2056,-40.0,DP-MVDR-first full,1.0
+sample_000030,0.6,2056,-40.0,DPW-full current,1.0
+sample_000031,0.6,2057,-20.0,MUSIC top1,1.0
+sample_000031,0.6,2057,-20.0,ordinary MVDR,3.0
+sample_000031,0.6,2057,-20.0,v0_hp,3.0
+sample_000031,0.6,2057,-20.0,S_DPW beta_mean,8.0
+sample_000031,0.6,2057,-20.0,full-segment MVDR without beta,2.0
+sample_000031,0.6,2057,-20.0,DP-MVDR with beta_mean,2.0
+sample_000031,0.6,2057,-20.0,DP-MVDR with beta_coherence,2.0
+sample_000031,0.6,2057,-20.0,DP-MVDR-first full,2.0
+sample_000031,0.6,2057,-20.0,DPW-full current,2.0
+sample_000032,0.6,2058,0.0,MUSIC top1,1.0
+sample_000032,0.6,2058,0.0,ordinary MVDR,0.0
+sample_000032,0.6,2058,0.0,v0_hp,0.0
+sample_000032,0.6,2058,0.0,S_DPW beta_mean,6.0
+sample_000032,0.6,2058,0.0,full-segment MVDR without beta,0.0
+sample_000032,0.6,2058,0.0,DP-MVDR with beta_mean,0.0
+sample_000032,0.6,2058,0.0,DP-MVDR with beta_coherence,0.0
+sample_000032,0.6,2058,0.0,DP-MVDR-first full,0.0
+sample_000032,0.6,2058,0.0,DPW-full current,0.0
+sample_000033,0.6,2059,20.0,MUSIC top1,6.0
+sample_000033,0.6,2059,20.0,ordinary MVDR,3.0
+sample_000033,0.6,2059,20.0,v0_hp,3.0
+sample_000033,0.6,2059,20.0,S_DPW beta_mean,11.0
+sample_000033,0.6,2059,20.0,full-segment MVDR without beta,0.0
+sample_000033,0.6,2059,20.0,DP-MVDR with beta_mean,0.0
+sample_000033,0.6,2059,20.0,DP-MVDR with beta_coherence,0.0
+sample_000033,0.6,2059,20.0,DP-MVDR-first full,0.0
+sample_000033,0.6,2059,20.0,DPW-full current,0.0
+sample_000034,0.6,2060,40.0,MUSIC top1,8.0
+sample_000034,0.6,2060,40.0,ordinary MVDR,3.0
+sample_000034,0.6,2060,40.0,v0_hp,4.0
+sample_000034,0.6,2060,40.0,S_DPW beta_mean,1.0
+sample_000034,0.6,2060,40.0,full-segment MVDR without beta,3.0
+sample_000034,0.6,2060,40.0,DP-MVDR with beta_mean,3.0
+sample_000034,0.6,2060,40.0,DP-MVDR with beta_coherence,3.0
+sample_000034,0.6,2060,40.0,DP-MVDR-first full,3.0
+sample_000034,0.6,2060,40.0,DPW-full current,1.0
+sample_000035,0.6,2061,60.0,MUSIC top1,38.0
+sample_000035,0.6,2061,60.0,ordinary MVDR,3.0
+sample_000035,0.6,2061,60.0,v0_hp,1.0
+sample_000035,0.6,2061,60.0,S_DPW beta_mean,1.0
+sample_000035,0.6,2061,60.0,full-segment MVDR without beta,4.0
+sample_000035,0.6,2061,60.0,DP-MVDR with beta_mean,4.0
+sample_000035,0.6,2061,60.0,DP-MVDR with beta_coherence,4.0
+sample_000035,0.6,2061,60.0,DP-MVDR-first full,4.0
+sample_000035,0.6,2061,60.0,DPW-full current,4.0
+sample_000036,0.6,2062,80.0,MUSIC top1,5.0
+sample_000036,0.6,2062,80.0,ordinary MVDR,1.0
+sample_000036,0.6,2062,80.0,v0_hp,1.0
+sample_000036,0.6,2062,80.0,S_DPW beta_mean,1.0
+sample_000036,0.6,2062,80.0,full-segment MVDR without beta,1.0
+sample_000036,0.6,2062,80.0,DP-MVDR with beta_mean,1.0
+sample_000036,0.6,2062,80.0,DP-MVDR with beta_coherence,1.0
+sample_000036,0.6,2062,80.0,DP-MVDR-first full,1.0
+sample_000036,0.6,2062,80.0,DPW-full current,1.0
+sample_000037,0.8,2063,-80.0,MUSIC top1,12.0
+sample_000037,0.8,2063,-80.0,ordinary MVDR,89.0
+sample_000037,0.8,2063,-80.0,v0_hp,1.0
+sample_000037,0.8,2063,-80.0,S_DPW beta_mean,10.0
+sample_000037,0.8,2063,-80.0,full-segment MVDR without beta,0.0
+sample_000037,0.8,2063,-80.0,DP-MVDR with beta_mean,0.0
+sample_000037,0.8,2063,-80.0,DP-MVDR with beta_coherence,0.0
+sample_000037,0.8,2063,-80.0,DP-MVDR-first full,0.0
+sample_000037,0.8,2063,-80.0,DPW-full current,0.0
+sample_000038,0.8,2064,-60.0,MUSIC top1,56.0
+sample_000038,0.8,2064,-60.0,ordinary MVDR,3.0
+sample_000038,0.8,2064,-60.0,v0_hp,57.0
+sample_000038,0.8,2064,-60.0,S_DPW beta_mean,9.0
+sample_000038,0.8,2064,-60.0,full-segment MVDR without beta,4.0
+sample_000038,0.8,2064,-60.0,DP-MVDR with beta_mean,4.0
+sample_000038,0.8,2064,-60.0,DP-MVDR with beta_coherence,4.0
+sample_000038,0.8,2064,-60.0,DP-MVDR-first full,4.0
+sample_000038,0.8,2064,-60.0,DPW-full current,4.0
+sample_000039,0.8,2065,-40.0,MUSIC top1,18.0
+sample_000039,0.8,2065,-40.0,ordinary MVDR,4.0
+sample_000039,0.8,2065,-40.0,v0_hp,7.0
+sample_000039,0.8,2065,-40.0,S_DPW beta_mean,5.0
+sample_000039,0.8,2065,-40.0,full-segment MVDR without beta,1.0
+sample_000039,0.8,2065,-40.0,DP-MVDR with beta_mean,1.0
+sample_000039,0.8,2065,-40.0,DP-MVDR with beta_coherence,1.0
+sample_000039,0.8,2065,-40.0,DP-MVDR-first full,1.0
+sample_000039,0.8,2065,-40.0,DPW-full current,5.0
+sample_000040,0.8,2066,-20.0,MUSIC top1,1.0
+sample_000040,0.8,2066,-20.0,ordinary MVDR,4.0
+sample_000040,0.8,2066,-20.0,v0_hp,3.0
+sample_000040,0.8,2066,-20.0,S_DPW beta_mean,9.0
+sample_000040,0.8,2066,-20.0,full-segment MVDR without beta,1.0
+sample_000040,0.8,2066,-20.0,DP-MVDR with beta_mean,1.0
+sample_000040,0.8,2066,-20.0,DP-MVDR with beta_coherence,1.0
+sample_000040,0.8,2066,-20.0,DP-MVDR-first full,1.0
+sample_000040,0.8,2066,-20.0,DPW-full current,1.0
+sample_000041,0.8,2067,0.0,MUSIC top1,5.0
+sample_000041,0.8,2067,0.0,ordinary MVDR,0.0
+sample_000041,0.8,2067,0.0,v0_hp,0.0
+sample_000041,0.8,2067,0.0,S_DPW beta_mean,5.0
+sample_000041,0.8,2067,0.0,full-segment MVDR without beta,0.0
+sample_000041,0.8,2067,0.0,DP-MVDR with beta_mean,0.0
+sample_000041,0.8,2067,0.0,DP-MVDR with beta_coherence,0.0
+sample_000041,0.8,2067,0.0,DP-MVDR-first full,0.0
+sample_000041,0.8,2067,0.0,DPW-full current,0.0
+sample_000042,0.8,2068,20.0,MUSIC top1,11.0
+sample_000042,0.8,2068,20.0,ordinary MVDR,3.0
+sample_000042,0.8,2068,20.0,v0_hp,3.0
+sample_000042,0.8,2068,20.0,S_DPW beta_mean,2.0
+sample_000042,0.8,2068,20.0,full-segment MVDR without beta,2.0
+sample_000042,0.8,2068,20.0,DP-MVDR with beta_mean,2.0
+sample_000042,0.8,2068,20.0,DP-MVDR with beta_coherence,2.0
+sample_000042,0.8,2068,20.0,DP-MVDR-first full,2.0
+sample_000042,0.8,2068,20.0,DPW-full current,2.0
+sample_000043,0.8,2069,40.0,MUSIC top1,13.0
+sample_000043,0.8,2069,40.0,ordinary MVDR,140.0
+sample_000043,0.8,2069,40.0,v0_hp,5.0
+sample_000043,0.8,2069,40.0,S_DPW beta_mean,8.0
+sample_000043,0.8,2069,40.0,full-segment MVDR without beta,1.0
+sample_000043,0.8,2069,40.0,DP-MVDR with beta_mean,1.0
+sample_000043,0.8,2069,40.0,DP-MVDR with beta_coherence,1.0
+sample_000043,0.8,2069,40.0,DP-MVDR-first full,1.0
+sample_000043,0.8,2069,40.0,DPW-full current,1.0
+sample_000044,0.8,2070,60.0,MUSIC top1,92.0
+sample_000044,0.8,2070,60.0,ordinary MVDR,3.0
+sample_000044,0.8,2070,60.0,v0_hp,63.0
+sample_000044,0.8,2070,60.0,S_DPW beta_mean,18.0
+sample_000044,0.8,2070,60.0,full-segment MVDR without beta,6.0
+sample_000044,0.8,2070,60.0,DP-MVDR with beta_mean,6.0
+sample_000044,0.8,2070,60.0,DP-MVDR with beta_coherence,6.0
+sample_000044,0.8,2070,60.0,DP-MVDR-first full,6.0
+sample_000044,0.8,2070,60.0,DPW-full current,6.0
+sample_000045,0.8,2071,80.0,MUSIC top1,4.0
+sample_000045,0.8,2071,80.0,ordinary MVDR,1.0
+sample_000045,0.8,2071,80.0,v0_hp,0.0
+sample_000045,0.8,2071,80.0,S_DPW beta_mean,4.0
+sample_000045,0.8,2071,80.0,full-segment MVDR without beta,1.0
+sample_000045,0.8,2071,80.0,DP-MVDR with beta_mean,1.0
+sample_000045,0.8,2071,80.0,DP-MVDR with beta_coherence,1.0
+sample_000045,0.8,2071,80.0,DP-MVDR-first full,1.0
+sample_000045,0.8,2071,80.0,DPW-full current,1.0
+sample_000046,1.0,2072,-80.0,MUSIC top1,18.0
+sample_000046,1.0,2072,-80.0,ordinary MVDR,1.0
+sample_000046,1.0,2072,-80.0,v0_hp,1.0
+sample_000046,1.0,2072,-80.0,S_DPW beta_mean,14.0
+sample_000046,1.0,2072,-80.0,full-segment MVDR without beta,0.0
+sample_000046,1.0,2072,-80.0,DP-MVDR with beta_mean,1.0
+sample_000046,1.0,2072,-80.0,DP-MVDR with beta_coherence,0.0
+sample_000046,1.0,2072,-80.0,DP-MVDR-first full,1.0
+sample_000046,1.0,2072,-80.0,DPW-full current,1.0
+sample_000047,1.0,2073,-60.0,MUSIC top1,178.0
+sample_000047,1.0,2073,-60.0,ordinary MVDR,6.0
+sample_000047,1.0,2073,-60.0,v0_hp,57.0
+sample_000047,1.0,2073,-60.0,S_DPW beta_mean,21.0
+sample_000047,1.0,2073,-60.0,full-segment MVDR without beta,5.0
+sample_000047,1.0,2073,-60.0,DP-MVDR with beta_mean,5.0
+sample_000047,1.0,2073,-60.0,DP-MVDR with beta_coherence,5.0
+sample_000047,1.0,2073,-60.0,DP-MVDR-first full,5.0
+sample_000047,1.0,2073,-60.0,DPW-full current,21.0
+sample_000048,1.0,2074,-40.0,MUSIC top1,73.0
+sample_000048,1.0,2074,-40.0,ordinary MVDR,140.0
+sample_000048,1.0,2074,-40.0,v0_hp,6.0
+sample_000048,1.0,2074,-40.0,S_DPW beta_mean,7.0
+sample_000048,1.0,2074,-40.0,full-segment MVDR without beta,3.0
+sample_000048,1.0,2074,-40.0,DP-MVDR with beta_mean,4.0
+sample_000048,1.0,2074,-40.0,DP-MVDR with beta_coherence,4.0
+sample_000048,1.0,2074,-40.0,DP-MVDR-first full,4.0
+sample_000048,1.0,2074,-40.0,DPW-full current,7.0
+sample_000049,1.0,2075,-20.0,MUSIC top1,4.0
+sample_000049,1.0,2075,-20.0,ordinary MVDR,4.0
+sample_000049,1.0,2075,-20.0,v0_hp,4.0
+sample_000049,1.0,2075,-20.0,S_DPW beta_mean,11.0
+sample_000049,1.0,2075,-20.0,full-segment MVDR without beta,1.0
+sample_000049,1.0,2075,-20.0,DP-MVDR with beta_mean,1.0
+sample_000049,1.0,2075,-20.0,DP-MVDR with beta_coherence,1.0
+sample_000049,1.0,2075,-20.0,DP-MVDR-first full,1.0
+sample_000049,1.0,2075,-20.0,DPW-full current,1.0
+sample_000050,1.0,2076,0.0,MUSIC top1,4.0
+sample_000050,1.0,2076,0.0,ordinary MVDR,0.0
+sample_000050,1.0,2076,0.0,v0_hp,0.0
+sample_000050,1.0,2076,0.0,S_DPW beta_mean,6.0
+sample_000050,1.0,2076,0.0,full-segment MVDR without beta,0.0
+sample_000050,1.0,2076,0.0,DP-MVDR with beta_mean,0.0
+sample_000050,1.0,2076,0.0,DP-MVDR with beta_coherence,0.0
+sample_000050,1.0,2076,0.0,DP-MVDR-first full,0.0
+sample_000050,1.0,2076,0.0,DPW-full current,0.0
+sample_000051,1.0,2077,20.0,MUSIC top1,21.0
+sample_000051,1.0,2077,20.0,ordinary MVDR,5.0
+sample_000051,1.0,2077,20.0,v0_hp,3.0
+sample_000051,1.0,2077,20.0,S_DPW beta_mean,0.0
+sample_000051,1.0,2077,20.0,full-segment MVDR without beta,0.0
+sample_000051,1.0,2077,20.0,DP-MVDR with beta_mean,0.0
+sample_000051,1.0,2077,20.0,DP-MVDR with beta_coherence,0.0
+sample_000051,1.0,2077,20.0,DP-MVDR-first full,0.0
+sample_000051,1.0,2077,20.0,DPW-full current,0.0
+sample_000052,1.0,2078,40.0,MUSIC top1,6.0
+sample_000052,1.0,2078,40.0,ordinary MVDR,141.0
+sample_000052,1.0,2078,40.0,v0_hp,8.0
+sample_000052,1.0,2078,40.0,S_DPW beta_mean,16.0
+sample_000052,1.0,2078,40.0,full-segment MVDR without beta,3.0
+sample_000052,1.0,2078,40.0,DP-MVDR with beta_mean,3.0
+sample_000052,1.0,2078,40.0,DP-MVDR with beta_coherence,3.0
+sample_000052,1.0,2078,40.0,DP-MVDR-first full,3.0
+sample_000052,1.0,2078,40.0,DPW-full current,3.0
+sample_000053,1.0,2079,60.0,MUSIC top1,54.0
+sample_000053,1.0,2079,60.0,ordinary MVDR,52.0
+sample_000053,1.0,2079,60.0,v0_hp,53.0
+sample_000053,1.0,2079,60.0,S_DPW beta_mean,12.0
+sample_000053,1.0,2079,60.0,full-segment MVDR without beta,3.0
+sample_000053,1.0,2079,60.0,DP-MVDR with beta_mean,3.0
+sample_000053,1.0,2079,60.0,DP-MVDR with beta_coherence,3.0
+sample_000053,1.0,2079,60.0,DP-MVDR-first full,3.0
+sample_000053,1.0,2079,60.0,DPW-full current,3.0
+sample_000054,1.0,2080,80.0,MUSIC top1,0.0
+sample_000054,1.0,2080,80.0,ordinary MVDR,73.0
+sample_000054,1.0,2080,80.0,v0_hp,0.0
+sample_000054,1.0,2080,80.0,S_DPW beta_mean,5.0
+sample_000054,1.0,2080,80.0,full-segment MVDR without beta,1.0
+sample_000054,1.0,2080,80.0,DP-MVDR with beta_mean,1.0
+sample_000054,1.0,2080,80.0,DP-MVDR with beta_coherence,1.0
+sample_000054,1.0,2080,80.0,DP-MVDR-first full,1.0
+sample_000054,1.0,2080,80.0,DPW-full current,1.0
